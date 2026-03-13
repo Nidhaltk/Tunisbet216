@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TunisBet</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>TunisBet</header>
+<nav>
+<a href="login.html">Login</a>
+<a href="register.html">Register</a>
+<a href="games.html">Games</a>
+<a href="admin.html">Admin</a>
+</nav>
+<div class="container">
+<h2>Welcome to TunisBet</h2>
+<p>Play fun casino games with virtual money!</p>
+</div>
+</body>
+</html>
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#0f0f0f;
+  color:white;
+  text-align:center;
+}
+header{
+  background:#d4af37;
+  padding:15px;
+  font-size:24px;
+  font-weight:bold;
+}
+nav{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  background:#1a1a1a;
+  padding:10px;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  padding:10px 20px;
+  background:#333;
+  border-radius:8px;
+}
+.container{
+  padding:30px;
+}
+button{
+  padding:15px 30px;
+  font-size:18px;
+  background:#d4af37;
+  border:none;
+  border-radius:10px;
+  color:black;
+  margin:10px;
+}
+input{
+  padding:10px;
+  margin:5px;
+  border-radius:5px;
+  border:none;
+  width:80%;
+}
+@media(max-width:600px){
+  nav{flex-direction:column;}
+  nav a{margin:5px;}
+  button{width:80%;}
+  input{width:90%;}
+}
+// قاعدة بيانات وهمية
+let users = [];
+let currentUser = null;
+const defaultBalance = 1000;
+
+// تسجيل حساب
+function register(){
+  let username = document.getElementById("regUser").value;
+  if(users.find(u=>u.username===username)){
+    document.getElementById("message").innerText="Username exists!";
+    return;
+  }
+  users.push({username:username,balance:defaultBalance});
+  document.getElementById("message").innerText="Account created! Please login.";
+}
+
+// تسجيل دخول
+function login(){
+  let username = document.getElementById("logUser").value;
+  let user = users.find(u=>u.username===username);
+  if(user){
+    currentUser=user;
+    document.getElementById("message").innerText="Welcome, "+username;
+    setTimeout(()=>{ window.location.href="games.html"; },1000);
+  } else {
+    document.getElementById("message").innerText="User not found!";
+  }
+}
+
+// Coin Flip
+function playCoinFlip(){
+  let bet=100;
+  if(Math.random()>0.5){
+    currentUser.balance+=bet;
+    document.getElementById("result").innerText="You Win!";
+  } else {
+    currentUser.balance-=bet;
+    document.getElementById("result").innerText="You Lose!";
+  }
+  document.getElementById("balance").innerText=currentUser.balance;
+}
+
+// Admin: زيادة الرصيد
+function addBalance(){
+  let username = document.getElementById("adminUser").value;
+  let amount = parseInt(document.getElementById("adminAmount").value);
+  let user = users.find(u=>u.username===username);
+  if(user){
+    user.balance+=amount;
+    alert("Balance updated!");
+  } else {
+    alert("User not found!");
+  }
+}
+<div class="container">
+<h2>Login</h2>
+<input type="text" id="logUser" placeholder="Username">
+<button onclick="login()">Login</button>
+<p id="message"></p>
+<script src="script.js"></script>
+</div>
+<div class="container">
+<h2>Register</h2>
+<input type="text" id="regUser" placeholder="Username">
+<button onclick="register()">Create Account</button>
+<p id="message"></p>
+<script src="script.js"></script>
+</div>
+<div class="container">
+<h2>Coin Flip</h2>
+<p>Balance: <span id="balance"></span></p>
+<button onclick="playCoinFlip()">Flip Coin</button>
+<p id="result"></p>
+<script src="script.js"></script>
+<script>
+if(currentUser) document.getElementById("balance").innerText=currentUser.balance;
+else document.getElementById("balance").innerText=0;
+</script>
+</div>
+<div class="container">
+<h2>Admin Panel</h2>
+<input type="text" id="adminUser" placeholder="Username">
+<input type="number" id="adminAmount" placeholder="Amount">
+<button onclick="addBalance()">Add Balance</button>
+<script src="script.js"></script>
+</div>
